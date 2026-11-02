@@ -2,6 +2,11 @@
 
 rmumps 5.9.1-1 updates the bundled MUMPS from 5.2.1 to 5.9.1.
 
+Maintainer change: Balasubramanian Narasimhan takes over from Serguei
+Sokol at his request. Serguei Sokol has informed CRAN of the handover
+by email (acknowledged by CRAN before this upload). `URL` and
+`BugReports` now point to the new repository, https://github.com/bnaras/rmumps.
+
 - The bundled MUMPS, PORD and METIS 5.1.0 sources are generated from the
   pristine upstream tarballs by a reproducible pipeline kept in the source
   repository (`tools/`, excluded from the tarball): pinned checksums,
@@ -51,13 +56,20 @@ rmumps 5.9.1-1 updates the bundled MUMPS from 5.2.1 to 5.9.1.
   - an LTO build emulating the CRAN LTO check (`-flto` for C, C++ and
     Fortran, `gcc-ar`): no `-Wlto-type-mismatch` warning, tests pass
     against that build.
-- To be run before upload (not yet done): win-builder (R-devel, R-release)
-  and mac-builder.
+- win-builder R-release (2026-10-26) and R-devel (2026-10-30, r90783 ucrt,
+  gcc 14.3.0), on a test build of this branch with the new maintainer's
+  address: install, compiled-code check, tests and manual OK. The only
+  NOTEs were the maintainer change and a stray top-level file specific to
+  that test build (since removed). All compiler warnings are in the
+  bundled `src/vendor` sources (unused variables and the like).
+- Alpine Linux (musl, in a container): installs and `R CMD check` Status OK
+  (2026-10-31).
 
 ## R CMD check results
 
-0 errors | 0 warnings | 1 note (local, macOS)
+0 errors | 0 warnings | 1 note (local, macOS, 2026-11-02)
 
+- The NOTE is the maintainer change (see above).
 - "installed package size" may be reported on some platforms: the library
   bundles MUMPS, PORD and METIS.
 
@@ -69,11 +81,13 @@ rmumps 5.9.1-1 updates the bundled MUMPS from 5.2.1 to 5.9.1.
   versions keep working because the C entry points of the older
   `DMUMPS_STRUC_C` layout (including the legacy name "dmumps_c") are served
   through generated adapters.
-- Uno 2.7.4-1 built from source against this version stops at its
-  configure step, because the top-level copies of the MUMPS headers were
-  removed (their layout changed). This submission is meant to follow an
-  Uno release that uses the new versioned C interface
-  `<rmumps/rmumps_api.h>` (TO BE CONFIRMED before upload).
+- Uno 2.9.2-1 (on CRAN since 2026-10-30) uses the new versioned C
+  interface `<rmumps/rmumps_api.h>` and builds and passes its tests against
+  both rmumps 5.2.1-43 and this version. Its predecessor Uno 2.7.4-1 would
+  not have built from source against this version, because the top-level
+  copies of the MUMPS headers were removed; that version is no longer on
+  CRAN. The reverse dependencies were re-checked on 2026-10-30 after the
+  Uno release: all five pass.
 - conos and sccore (Suggests): their only use of rmumps,
   `Rmumps$new(laplacian, copy = FALSE)$solve(rhs)`, gives the same results
   as before and as `Matrix::solve()`.

@@ -42,6 +42,10 @@ Version 5.9.1-1
  - a GitHub Actions workflow runs R CMD check on macOS, Windows, Linux
    x86_64 (R devel, release, oldrel-1) and Linux arm64
 
+* 2026-11-02
+ - maintainer: Balasubramanian Narasimhan takes over from Serguei Sokol,
+   at his request; the repository is now https://github.com/bnaras/rmumps
+
 Version 5.2.1-44
 ----------------
 

@@ -2,8 +2,8 @@ Package: rmumps
 Type: Package
 Title: Wrapper for 'MUMPS' Library
 Version: 5.9.1-1
-Authors@R: c(person("Serguei", "Sokol", role=c("aut", "cre"), email="sokol@insa-toulouse.fr"),
-         person("Balasubramanian", "Narasimhan", role=c("ctb", "cph"),
+Authors@R: c(person("Serguei", "Sokol", role=c("aut"), email="sokol@insa-toulouse.fr"),
+         person("Balasubramanian", "Narasimhan", role=c("ctb", "cph", "cre"),
                 email="naras@stanford.edu",
                 comment="C interface for other packages, ABI adapters, vendoring pipeline"),
          person("Emmanuel", "Agullo", role="ctb", comment="MUMPS"),
@@ -55,7 +55,7 @@ Authors@R: c(person("Serguei", "Sokol", role=c("aut", "cre"), email="sokol@insa-
          person("INRAE", role="cph", comment="rmumps"),
          person("INSA", role="cph", comment="rmumps")
          )
-Maintainer: Serguei Sokol <sokol@insa-toulouse.fr>
+Maintainer: Balasubramanian Narasimhan <naras@stanford.edu>
 Description: Some basic features of 'MUMPS' (Multifrontal Massively Parallel
          sparse direct Solver) are wrapped in a class whose methods can be used
          for sequentially solving a sparse linear system (symmetric or not)
@@ -74,7 +74,7 @@ SystemRequirements: GNU Make
 NeedsCompilation: yes
 Biarch: yes
 Suggests: testthat, Matrix, slam
-BugReports: https://github.com/sgsokol/rmumps/issues
-URL: https://mumps-solver.org/, https://github.com/sgsokol/rmumps/
+BugReports: https://github.com/bnaras/rmumps/issues
+URL: https://mumps-solver.org/, https://github.com/bnaras/rmumps/
 Encoding: UTF-8
 Config/roxygen2/version: 8.1.0
