@@ -16,9 +16,17 @@ deallocation and memory estimates).
 
 - macOS 27.2 (arm64), R 4.6.2, Apple clang 21, GNU Fortran 16.2:
   `R CMD check --as-cran` Status OK (2026-12-02).
-- TO BE RUN: GitHub Actions (macOS, Windows, Ubuntu x86_64 R devel, release,
-  oldrel-1, Ubuntu arm64); Debian gcc with the CRAN flags, LTO, clang and
-  LLVM flang, sanitizers; Alpine musl; win-builder R-release and R-devel.
+- GitHub Actions (r-lib/actions): macOS arm64, Windows, Ubuntu x86_64 (R
+  devel, release, oldrel-1), Ubuntu arm64: all pass.
+- win-builder R-release and R-devel: OK.
+- Alpine Linux (musl, in a container), R-devel, gcc/gfortran 15.2:
+  `R CMD check --as-cran --no-manual` OK apart from a WARNING about the
+  `-Wno-ignored-attributes` flag set in that container's `config.site`.
+- Fedora 44 (in a container), R-devel built with gcc 16.2
+  AddressSanitizer and UndefinedBehaviorSanitizer: `R CMD check --as-cran
+  --no-manual` with no sanitizer report (the only WARNING concerns the container's own
+  `-Wno-*` flags); a second build with the Fortran instrumented as well
+  passes the tests with no sanitizer report.
 
 ## R CMD check results
 
@@ -29,7 +37,8 @@ deallocation and memory estimates).
 
 ## Reverse dependencies
 
-- Uno 2.9.2-2 (the CRAN binary, built against rmumps 5.9.1-1) passes its
-  tests when run with this version.
-- TO BE RUN: Uno, r2sundials and multbxxc from source and as binaries built
-  against 5.9.1-1; conos and sccore.
+All five (conos, multbxxc, r2sundials, sccore, Uno): `R CMD check` from
+source against this version, Status OK. multbxxc, r2sundials and Uno built
+against rmumps 5.9.1-1 pass their examples and tests when run with this
+version. Uno 2.9.3-1, to be submitted separately, also passes
+`R CMD check --as-cran` against this version.
