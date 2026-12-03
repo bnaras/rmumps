@@ -2,7 +2,9 @@
 # Columns (tab-separated): file, enclosing routine, called routine, actual
 # argument (an element of a pointer or assumed-shape array; blanks and case
 # are ignored). Built with tools/conformance-harvest.R from gfortran 16
-# logs of MUMPS 5.9.1 and reviewed. A build with -fcheck=pointer,array-temps
+# logs of MUMPS 5.9.1 and reviewed; the rows for the DMUMPS_ANA_J and
+# DMUMPS_ANA_K calls were dropped at 5.9.2, which deleted those calls.
+# A build with -fcheck=pointer,array-temps
 # reports no array temporary while the package tests run, i.e. there the
 # sections pass the same address as the elements did.
 ana_blk.F	MUMPS_AB_DCOORD_TO_DCOMPG	MUMPS_AB_DLUMAT_TO_BLK_DLUMAT	MAPCOL_PTR(1)
@@ -26,15 +28,6 @@ dana_aux.F	DMUMPS_ANA_F	DMUMPS_ANA_GNEW	ICN(1)
 dana_aux.F	DMUMPS_ANA_F	DMUMPS_ANA_GNEW	IPE(1)
 dana_aux.F	DMUMPS_ANA_F	DMUMPS_ANA_GNEW	IRN(1)
 dana_aux.F	DMUMPS_ANA_F	DMUMPS_ANA_GNEW	IW(1)
-dana_aux.F	DMUMPS_ANA_F	DMUMPS_ANA_J	ICN(1)
-dana_aux.F	DMUMPS_ANA_F	DMUMPS_ANA_J	IKEEP1(1)
-dana_aux.F	DMUMPS_ANA_F	DMUMPS_ANA_J	IPE(1)
-dana_aux.F	DMUMPS_ANA_F	DMUMPS_ANA_J	IRN(1)
-dana_aux.F	DMUMPS_ANA_F	DMUMPS_ANA_J	IW(1)
-dana_aux.F	DMUMPS_ANA_F	DMUMPS_ANA_K	IKEEP1(1)
-dana_aux.F	DMUMPS_ANA_F	DMUMPS_ANA_K	IKEEP2(1)
-dana_aux.F	DMUMPS_ANA_F	DMUMPS_ANA_K	IPE(1)
-dana_aux.F	DMUMPS_ANA_F	DMUMPS_ANA_K	IW(1)
 dana_aux.F	DMUMPS_ANA_F	DMUMPS_ANA_LNEW	FILS(1)
 dana_aux.F	DMUMPS_ANA_F	DMUMPS_ANA_LNEW	FRERE(1)
 dana_aux.F	DMUMPS_ANA_F	DMUMPS_ANA_LNEW	IKEEP1(1)

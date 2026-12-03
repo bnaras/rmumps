@@ -3,7 +3,7 @@ src/vendor/README.md for how it is selected and modified). Every bundled
 file keeps its original copyright and license notice; files modified for
 rmumps say so in their first line.
 
-MUMPS 5.9.1 (src/vendor/mumps; four of its headers are installed in
+MUMPS 5.9.2 (src/vendor/mumps; four of its headers are installed in
 include/rmumps)
 --------------------------------------------------------------------------
 Copyright 1991-2026 CERFACS, CNRS, ENS Lyon, INP Toulouse, Inria,

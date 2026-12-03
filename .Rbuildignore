@@ -16,3 +16,4 @@ tar\.gz$
 ^cran-comments\.md$
 ^src/.*\.(o|mod|smod|so|dll|a)$
 ^\.github$
+^\.git$

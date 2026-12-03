@@ -1,7 +1,7 @@
 Package: rmumps
 Type: Package
 Title: Wrapper for 'MUMPS' Library
-Version: 5.9.1-1
+Version: 5.9.2-1
 Authors@R: c(person("Serguei", "Sokol", role=c("aut"), email="sokol@insa-toulouse.fr"),
          person("Balasubramanian", "Narasimhan", role=c("ctb", "cph", "cre"),
                 email="naras@stanford.edu",

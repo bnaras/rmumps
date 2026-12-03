@@ -1,6 +1,17 @@
 Log changes in rmumps package
 =============================
 
+Version 5.9.2-1
+---------------
+
+* 2026-12-02
+ - MUMPS updated from 5.9.1 to 5.9.2 (bug fixes, among them an
+   uninitialized value in the solution phase, unsafe pointer manipulation
+   in the C in-place conversions, mixed-precision deallocation and memory
+   estimates)
+ - the DMUMPS_STRUC_C layout is unchanged (RMUMPS_DMUMPS_ABI 2): client
+   binaries need no rebuild
+
 Version 5.9.1-1
 ---------------
 

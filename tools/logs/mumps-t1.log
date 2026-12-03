@@ -195,15 +195,6 @@ section dana_aux.F DMUMPS_ANA_F DMUMPS_ANA_GNEW IRN(1)
 section dana_aux.F DMUMPS_ANA_F DMUMPS_ANA_GNEW IW(1)
 section dana_aux.F DMUMPS_ANA_F DMUMPS_ANA_GNEW IW(1)
 section dana_aux.F DMUMPS_ANA_F DMUMPS_ANA_GNEW IW(1)
-section dana_aux.F DMUMPS_ANA_F DMUMPS_ANA_J ICN(1)
-section dana_aux.F DMUMPS_ANA_F DMUMPS_ANA_J IKEEP1(1)
-section dana_aux.F DMUMPS_ANA_F DMUMPS_ANA_J IPE(1)
-section dana_aux.F DMUMPS_ANA_F DMUMPS_ANA_J IRN(1)
-section dana_aux.F DMUMPS_ANA_F DMUMPS_ANA_J IW(1)
-section dana_aux.F DMUMPS_ANA_F DMUMPS_ANA_K IKEEP1(1)
-section dana_aux.F DMUMPS_ANA_F DMUMPS_ANA_K IKEEP2(1)
-section dana_aux.F DMUMPS_ANA_F DMUMPS_ANA_K IPE(1)
-section dana_aux.F DMUMPS_ANA_F DMUMPS_ANA_K IW(1)
 section dana_aux.F DMUMPS_ANA_F DMUMPS_ANA_LNEW FILS(1)
 section dana_aux.F DMUMPS_ANA_F DMUMPS_ANA_LNEW FRERE(1)
 section dana_aux.F DMUMPS_ANA_F DMUMPS_ANA_LNEW IKEEP1(1)
@@ -906,6 +897,7 @@ write dana_aux.F DMUMPS_ANA_F
 write dana_aux.F DMUMPS_ANA_F
 write dana_aux.F DMUMPS_ANA_F
 write dana_aux.F DMUMPS_ANA_F
+write dana_aux.F DMUMPS_ANA_F
 write dana_aux.F DMUMPS_ANA_GNEW
 write dana_aux.F DMUMPS_ANA_GNEW
 write dana_aux.F DMUMPS_ANA_GNEW
@@ -915,8 +907,6 @@ write dana_aux.F DMUMPS_ANA_GNEW
 write dana_aux.F DMUMPS_ANA_GNEW
 write dana_aux.F DMUMPS_ANA_GNEW
 write dana_aux.F DMUMPS_ANA_GNEW
-write dana_aux.F DMUMPS_ANA_J
-write dana_aux.F DMUMPS_ANA_J
 write dana_aux.F DMUMPS_ANA_O
 write dana_aux.F DMUMPS_ANA_O
 write dana_aux.F DMUMPS_ANA_O
@@ -986,10 +976,6 @@ write dana_aux.F DMUMPS_SPLIT_1NODE
 write dana_aux.F DMUMPS_SPLIT_1NODE
 write dana_aux.F DMUMPS_SPLIT_ROOT
 write dana_aux.F DMUMPS_SPLIT_ROOT
-write dana_aux_ELT.F DMUMPS_ANA_F_ELT
-write dana_aux_ELT.F DMUMPS_ANA_F_ELT
-write dana_aux_ELT.F DMUMPS_ANA_F_ELT
-write dana_aux_ELT.F DMUMPS_ANA_F_ELT
 write dana_aux_ELT.F DMUMPS_ANA_F_ELT
 write dana_aux_ELT.F DMUMPS_ANA_F_ELT
 write dana_aux_ELT.F DMUMPS_ANA_F_ELT
@@ -3452,6 +3438,7 @@ write sol_common.F MUMPS_GET_INDICES
 write sol_common.F MUMPS_SOL_GET_NPIV_LIELL_IPOS
 write tools_common.F MUMPS_ABORT_ON_OVERFLOW
 write tools_common.F MUMPS_ADJUST_SIZE_LRGROUPS
+write tools_common.F MUMPS_BIGALLREDUCE
 write tools_common.F MUMPS_BIGALLREDUCE
 write tools_common.F MUMPS_GET_PROC_PER_NODE
 write tools_common.F MUMPS_GET_PROC_PER_NODE

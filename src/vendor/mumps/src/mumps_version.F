@@ -1,7 +1,7 @@
 C     rmumps: this file was modified by tools/vendor.R (see src/vendor/README.md)
 C
-C  This file is part of MUMPS 5.9.1, released
-C  on Mon Jul 20 09:00:43 UTC 2026
+C  This file is part of MUMPS 5.9.2, released
+C  on Fri Nov 13 10:00:55 UTC 2026
 C
 C
 C  Copyright 1991-2026 CERFACS, CNRS, ENS Lyon, INP Toulouse, Inria,
@@ -16,7 +16,7 @@ C
       IMPLICIT NONE
       CHARACTER(LEN=*) :: VERSION_STR
       CHARACTER(LEN=*) :: V;
-      PARAMETER (V = "5.9.1" )
+      PARAMETER (V = "5.9.2" )
       IF ( len(V) .GT. 30 ) THEN
 C~       WRITE(*,*) "Version string too long ( >30 characters )"
          CALL MUMPS_ABORT()

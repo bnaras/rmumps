@@ -1,8 +1,8 @@
 /* rmumps: this file was modified by tools/vendor.R (see src/vendor/README.md) */
 /*
  *
- *  This file is part of MUMPS 5.9.1, released
- *  on Mon Jul 20 09:00:43 UTC 2026
+ *  This file is part of MUMPS 5.9.2, released
+ *  on Fri Nov 13 10:00:55 UTC 2026
  *
  *
  *  Copyright 1991-2026 CERFACS, CNRS, ENS Lyon, INP Toulouse, Inria,
@@ -28,8 +28,6 @@
  *
  */
 #include "mumps_sol_omp_memory_manager.h"
-#include "rmumps_cshim.h" /* rmumps: inserted by tools/vendor.R */
-#include <stdalign.h>
 #include "rmumps_cshim.h" /* rmumps: inserted by tools/vendor.R */
 #include <stdlib.h>
 #include "rmumps_cshim.h" /* rmumps: inserted by tools/vendor.R */

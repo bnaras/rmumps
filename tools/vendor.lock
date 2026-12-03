@@ -1,8 +1,8 @@
 Component: mumps
-Version: 5.9.1
-URL: https://mumps-solver.org/MUMPS_5.9.1.tar.gz
-SHA256: 659c9b57646b5a003ac618baa1faf9dd2044e46c732b3daaccbc7158003e1b46
-Root: MUMPS_5.9.1
+Version: 5.9.2
+URL: https://mumps-solver.org/MUMPS_5.9.2.tar.gz
+SHA256: 652d28a91c7ff886b4a5ea122df4e5d014bdb2eba0545e581be4d8fa50c0ff19
+Root: MUMPS_5.9.2
 
 Component: metis
 Version: 5.1.0
