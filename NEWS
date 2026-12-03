@@ -11,6 +11,7 @@ Version 5.9.2-1
    estimates)
  - the DMUMPS_STRUC_C layout is unchanged (RMUMPS_DMUMPS_ABI 2): client
    binaries need no rebuild
+ - new vignette, vignette("rmumps"); README rewritten
 
 Version 5.9.1-1
 ---------------

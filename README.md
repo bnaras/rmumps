@@ -1,48 +1,32 @@
-Rcpp Wrapper for MUMPS Library
-------------------------------
+# rmumps
 
-MUMPS stands for "a MUltifrontal Massively Parallel sparse direct Solver"
-see more on their official site https://mumps-solver.org/.
-rmumps bundles MUMPS 5.9.2 (sequential, double precision) with the
-orderings AMD, AMF, QAMD, PORD and METIS.
-Currently, it is one of the most competitive direct solvers for
-sparse matrices. On my  CPU (Xenon E5-2609 v2 @ 2.50GHz) I have
-a speedup ranging from 3 to 16 compared to the default solver from
-Matrix package. In addition, the precision of the solution is equal
-or even better than with Matrix.
+An R interface to [MUMPS](https://mumps-solver.org/), a direct solver for
+sparse linear systems. rmumps bundles MUMPS 5.9.2, built sequential and in
+double precision, with the orderings AMD, AMF, QAMD, PORD and METIS. It
+solves `A x = b`, symmetric or not, with one or many right-hand sides, and
+keeps the factorization for later solves. Other packages can call the
+bundled MUMPS from their own C or C++ code.
 
-Example of use:
+```r
+install.packages("rmumps")
+```
 
-       # prepare random sparse matrix
-       library(Matrix)
-       library(rmumps)
-       n=2000
-       a=Matrix(0, n, n)
-       set.seed(7)
-       ij=sample(1:(n*n), 15*n)
-       a[ij]=runif(ij)
-       diag(a)=0
-       diag(a)=-rowSums(a)
-       a[1,1]=a[1,1]-1
-       am=Rmumps$new(a)
-       b=as.double(a%*%(1:n)) # rhs for an exact solution vector 1:n
-       # following time includes symbolic analysis, LU factorization and system solving
-       system.time(x<-am$solve(b))
-       bb=2*b
-       # this second time should be much shorter
-       # as symbolic analysis and LU factorization are already done
-       system.time(xx<-am$solve(bb))
-       # compare to Matrix corresponding times
-       system.time(xm<-solve(a, b))
-       system.time(xxm<-solve(a, bb))
-       # compare to Matrix precision
-       range(x-1:n)  # mumps
-       range(xm-1:n) # Matrix
-     
-       # matrix inversion
-       system.time(aminv <- am$inv())
-       system.time(ainv <- solve(a)) # the same in Matrix
-     
-       # clean up by hand to avoid possible interference between gc() and
-       # Rcpp object destructor after unloading this namespace
-       rm(am)
+```r
+library(Matrix)
+library(rmumps)
+a <- sparseMatrix(i = c(1, 2, 3, 1), j = c(1, 2, 3, 3), x = c(4, 5, 6, 1))
+am <- Rmumps$new(a)
+solve(am, c(7, 10, 18))   # factorizes and solves: 1 2 3
+solve(am, c(14, 20, 36))  # reuses the factorization: 2 4 6
+```
+
+- `vignette("rmumps")`: symmetric matrices, orderings, MUMPS parameters,
+  errors, and calling MUMPS from C or C++.
+- `?Rmumps`: every method.
+- `tools/README.md` in the [source repository](https://github.com/bnaras/rmumps)
+  (not in the CRAN package): how the bundled sources are generated from
+  the upstream tarballs, and how to import a new MUMPS release.
+
+rmumps was written by Serguei Sokol and is maintained by Balasubramanian
+Narasimhan. License: GPL (>= 2); the bundled libraries keep their own
+licenses (see `inst/COPYRIGHTS`).

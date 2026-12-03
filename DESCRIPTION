@@ -73,7 +73,8 @@ LinkingTo: Rcpp
 SystemRequirements: GNU Make
 NeedsCompilation: yes
 Biarch: yes
-Suggests: testthat, Matrix, slam
+Suggests: testthat, Matrix, slam, knitr, rmarkdown
+VignetteBuilder: knitr
 BugReports: https://github.com/bnaras/rmumps/issues
 URL: https://mumps-solver.org/, https://github.com/bnaras/rmumps/
 Encoding: UTF-8
